@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty pattern is included and equivalent to itself. On the empty board its avoidance count differs from that of every nonempty pattern.",
+      "clause": "finite-permutation-domain",
+      "conclusion": "The one-based representation covers every finite permutation, so the final implication applies to the full pattern domain.",
+      "definitions": "A list of length n with distinct values between one and n contains every rank exactly once and encodes a finite permutation.",
+      "dependencies": "The representation uses finite lists, their length and membership, and the usual order on natural numbers.",
+      "hypotheses": "The hypotheses require the rank bounds and distinctness for each list. They impose no equal-length restriction or finite upper bound.",
+      "nonvacuity": "The singleton with entry one and all increasing and decreasing patterns of positive length satisfy the domain predicate.",
+      "quantifiers": "The outer universal quantifiers range over two arbitrary finite lists, each subject to the permutation predicate.",
+      "scope_and_credit": "Vincent Vatter’s Question Three dot Five quantifies over all shape equivalences. The length-six computation has its own bounded scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A box with an empty row or column has no full placements. The zero-size box represents the empty board.",
+      "clause": "ferrers-full-rook-placement",
+      "conclusion": "Balanced shapes fit in the square coordinate box. Unbalanced shapes have no full placements, so their two avoidance counts both vanish.",
+      "definitions": "A full rook placement is a column-to-row bijection whose chosen cells all belong to the board.",
+      "dependencies": "The Ferrers predicate uses the linear orders of the coordinate indices, and row and column occupancy use their finite permutation type.",
+      "hypotheses": "Coordinates increase to the right and up, so decreasing either coordinate preserves board membership.",
+      "nonvacuity": "Every bijection on a full square is a full placement. Some other shapes admit no placements, just as in the paper.",
+      "quantifiers": "The hypothesis ranges over all box sizes and all board predicates satisfying downward closure in both coordinates.",
+      "scope_and_credit": "Vatter defines a full rook placement on pages ten and eleven. The choice of coordinates preserves the board and placement conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pattern longer than the box has no column embedding. For the empty pattern the empty embedding satisfies both universal conditions.",
+      "clause": "containment",
+      "conclusion": "Pairwise strict order realizes the pattern and the cross-cell condition implements the full-square occurrence required in the paper.",
+      "definitions": "Each selected column determines its rook row. The permutation of row indices makes these rows distinct, and the cross-cell condition supplies the whole square.",
+      "dependencies": "The column order comes from the order embedding and the rook permutation supplies the rows, with no separate row selection needed.",
+      "hypotheses": "The avoidance subtype requires that the occupied positions lie on the board. The containment test additionally requires each intersection of a selected row and column.",
+      "nonvacuity": "On a full square, the cross-cell condition holds for every choice of selected columns and the definition recovers ordinary pattern containment.",
+      "quantifiers": "A strictly increasing column embedding is chosen at the pattern length. Both comparisons and cell membership are tested for every pair of selected indices.",
+      "scope_and_credit": "Vatter emphasizes the full square requirement on page eleven, including the failure of a potential occurrence when its top-right cell is missing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Boards with no full placements contribute equality of two zero counts. At size zero the empty placement contains the empty pattern.",
+      "clause": "avoidance-and-shape-equivalence",
+      "conclusion": "The natural cardinality of the finite subtype gives the number of full rook placements avoiding the pattern as required by Vatter.",
+      "definitions": "The avoidance subtype consists of all row permutations whose rook cells belong to the board and whose selected squares never realize the given pattern.",
+      "dependencies": "Finiteness follows from the ambient finite permutation type. The cardinality introduces no choice of enumeration or decidability assumption in the target.",
+      "hypotheses": "Both patterns are tested on the identical Ferrers board. The premise requires this equality on every such board.",
+      "nonvacuity": "On a full square of the shorter pattern’s length, exactly one placement realizes the shorter pattern, while none realizes the longer one.",
+      "quantifiers": "The shape-equivalence test ranges over all size and board choices, then compares the counts of all full placements avoiding the two patterns.",
+      "scope_and_credit": "On page eleven Vatter defines shape equivalence using all Ferrers shapes. Restricting to full squares gives ordinary Wilf equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one gives a reflexive seed. There is no upper length bound. Using the empty suffix leaves each seed unchanged.",
+      "clause": "seed-equivalences",
+      "conclusion": "With the empty suffix the two branches give exactly the specified seeds. The equivalence closure allows either orientation of an edge.",
+      "definitions": "Increasing lists the ranks from one to the given length, and reversing it lists them in descending order. The other pair uses explicit ranks.",
+      "dependencies": "These edges use the two basic kinds of seeds, direct sums and finite-list permutation membership. The generated relation takes their equivalence closure.",
+      "hypotheses": "The monotone branch requires positive length. Both branches allow an arbitrary shared suffix that satisfies the permutation predicate.",
+      "nonvacuity": "The positive-length reversal at length two and the explicit pair at length three each give an edge between distinct patterns.",
+      "quantifiers": "The monotone family ranges over every positive length. The other branch fixes the two displayed permutations of length three.",
+      "scope_and_credit": "Theorem Three dot Three credits Backelin, West, and Xin. Theorem Three dot Four credits Stankova and West, with a later bijection by Bloom and Saracino.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty suffix leaves each seed unchanged. The direct sum of the old and additional suffixes is the suffix for the transported step.",
+      "clause": "common-right-direct-sum",
+      "conclusion": "Associativity sends each allowed edge to another by appending a common right summand, and thus sends the whole equivalence chain to another chain.",
+      "definitions": "Direct sum appends the second list after shifting each of its values by the first list’s length.",
+      "dependencies": "An equivalence relation containing the seeds and closed under common right direct sum contains every step and therefore every chain.",
+      "hypotheses": "Closure uses a common summand on the right. The rank and distinctness condition ensures a valid permutation in the suffix.",
+      "nonvacuity": "The length-two reversal can be used with the singleton suffix to give the pair of distinct length-three patterns described on page twelve.",
+      "quantifiers": "Each step quantifies over an arbitrary finite suffix that is identical on both sides. Common suffixes can also be appended to all steps of a chain.",
+      "scope_and_credit": "Proposition Three dot Two is the rule used by Babson and West and later stated explicitly by Backelin, West, and Xin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical patterns are connected by a zero-step chain, including the empty pair. Unequal lengths cannot meet the shape-equivalence premise.",
+      "clause": "completeness",
+      "conclusion": "The open direction runs from shape equivalence to membership in the generated relation. A pair in different generated classes with the same counts refutes it.",
+      "definitions": "The least relation is the reflexive, symmetric and transitive closure of the elementary steps, which expresses a finite chain with reversals allowed.",
+      "dependencies": "The seed and closure theorems give the inclusion of the generated relation in shape equivalence. The frozen implication asks for the converse.",
+      "hypotheses": "The premise is equality of avoidance counts on each Ferrers board. Pattern lengths range without an upper bound.",
+      "nonvacuity": "The known seed equivalences already give distinct pairs meeting the premise. Common right direct sum preserves those examples in arbitrarily large lengths.",
+      "quantifiers": "The outer implication ranges over all pairs of finite permutations and asks for a chain for each pair meeting its premise.",
+      "scope_and_credit": "The full statement is Vatter’s Question Three dot Five. Burstein’s adjacent question has a different premise and conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "56600fcd3041039876ebf274d369cb313c30eb5b548e2e23dc6b44d9b2eaf4a5",
+  "repository": "lean4human/L4H-20261212-034213-E4D9-ShapeWilfEquivalenceFromKnownGenerators",
+  "reviewer_operation": "site-review-VkTOEN2dToHzYWOvBnOUySIItCtYwWQgNhXbQhkKj50",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target requires every shape-equivalent pair to lie in the least equivalence generated by the indicated pairs and common right direct sum. Its Ferrers containment checks the full selected square and its avoidance counts cover all contributing shapes. Unbalanced shapes have zero placements. The elementary steps include the seeds via the empty suffix. Associativity transports each step and then each finite chain under an arbitrary further common right summand. Every equivalence containing the seeds and satisfying the right closure contains these chains, giving the required minimality. The three known results give the direction from generated equivalence to shape equivalence. Question Three dot Five asks the converse without a length bound. The reported computation and Burstein’s neighboring question have separate scopes.",
+  "source_digest": "5bbed15f2a92cb6b13df1b176cc51fb8a38f4f777f82a8cb9cd8d3cd6692e80d",
+  "target_id": "proposition"
+}

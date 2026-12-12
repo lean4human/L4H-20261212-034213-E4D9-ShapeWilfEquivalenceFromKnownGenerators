@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every pair of finite permutations $\\alpha,\\beta$",
+      "id": "finite-permutation-domain",
+      "lean_fragment": "  let IsPermutation (p : List ℕ) : Prop :=\n    p.Nodup ∧ ∀ value ∈ p, 1 ≤ value ∧ value ≤ p.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Ferrers board is a finite diagram closed to the left and down, in coordinates increasing to the right and up. A full rook placement has exactly one rook in each row and column of the board.",
+      "id": "ferrers-full-rook-placement",
+      "lean_fragment": "  let IsFerrers (n : ℕ) (board : Fin n → Fin n → Prop) : Prop :=\n    ∀ x y x' y' : Fin n, x' ≤ x → y' ≤ y → board x y → board x' y'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It contains a permutation $\\sigma$ if some selected columns and rows form a full square subboard whose rooks have relative order $\\sigma$. Every intersection of a selected column and a selected row must belong to the board.",
+      "id": "containment",
+      "lean_fragment": "  let Contains (n : ℕ) (board : Fin n → Fin n → Prop)\n      (placement : Equiv.Perm (Fin n)) (p : List ℕ) : Prop :=\n    ∃ columns : Fin p.length ↪o Fin n,\n      (∀ i j : Fin p.length,\n        p.get i < p.get j ↔ placement (columns i) < placement (columns j)) ∧\n      (∀ i j : Fin p.length, board (columns i) (placement (columns j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a Ferrers board $\\lambda$, let $\\operatorname{Av}_{\\lambda}(\\sigma)$ be the set of full rook placements on $\\lambda$ avoiding $\\sigma$. The relation $\\alpha\\equiv_{\\mathrm{sh}}\\beta$ means that every such board satisfies $|\\operatorname{Av}_{\\lambda}(\\alpha)|=|\\operatorname{Av}_{\\lambda}(\\beta)|$.",
+      "id": "avoidance-and-shape-equivalence",
+      "lean_fragment": "  let AvoidanceCount (n : ℕ) (board : Fin n → Fin n → Prop) (p : List ℕ) : ℕ :=\n    Nat.card {placement : Equiv.Perm (Fin n) //\n      (∀ x : Fin n, board x (placement x)) ∧ ¬ Contains n board placement p}\n  let ShapeWilfEquivalent (p q : List ℕ) : Prop :=\n    ∀ (n : ℕ) (board : Fin n → Fin n → Prop),\n      IsFerrers n board → AvoidanceCount n board p = AvoidanceCount n board q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$k(k-1)\\cdots 1\\equiv_{\\mathrm{gen}}12\\cdots k\\quad(k\\ge 1),\\qquad 231\\equiv_{\\mathrm{gen}}312$$",
+      "id": "seed-equivalences",
+      "lean_fragment": "  let Increasing (k : ℕ) : List ℕ :=\n    (List.range k).map Nat.succ\n  let GeneratingStep (p q : List ℕ) : Prop :=\n    ∃ suffix : List ℕ, IsPermutation suffix ∧\n      ((∃ k : ℕ, 1 ≤ k ∧\n        p = DirectSum (Increasing k).reverse suffix ∧\n        q = DirectSum (Increasing k) suffix) ∨\n        (p = DirectSum [2, 3, 1] suffix ∧ q = DirectSum [3, 1, 2] suffix))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and closed under taking the direct sum with the same permutation on the right:\n$$\\alpha\\equiv_{\\mathrm{gen}}\\beta\\ \\Longrightarrow\\ \\alpha\\oplus\\gamma\\equiv_{\\mathrm{gen}}\\beta\\oplus\\gamma.$$",
+      "id": "common-right-direct-sum",
+      "lean_fragment": "  let DirectSum (p suffix : List ℕ) : List ℕ :=\n    p ++ suffix.map (fun value => p.length + value)\n  let Increasing (k : ℕ) : List ℕ :=\n    (List.range k).map Nat.succ\n  let GeneratingStep (p q : List ℕ) : Prop :=\n    ∃ suffix : List ℕ, IsPermutation suffix ∧\n      ((∃ k : ℕ, 1 ≤ k ∧\n        p = DirectSum (Increasing k).reverse suffix ∧\n        q = DirectSum (Increasing k) suffix) ∨\n        (p = DirectSum [2, 3, 1] suffix ∧ q = DirectSum [3, 1, 2] suffix))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\alpha\\equiv_{\\mathrm{sh}}\\beta$ imply $\\alpha\\equiv_{\\mathrm{gen}}\\beta$ for every pair of finite permutations $\\alpha,\\beta$? Equivalently, can every shape-Wilf-equivalent pair be connected by a finite chain of the displayed replacements in either direction, with an arbitrary common right summand on each step? A negative answer requires a shape-Wilf-equivalent pair that lies in different classes of the generated relation.",
+      "id": "completeness",
+      "lean_fragment": "  ∀ p q : List ℕ, IsPermutation p → IsPermutation q →\n    ShapeWilfEquivalent p q → Relation.EqvGen GeneratingStep p q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2d9c25e6b9ae45452c81bcc74cb4f3989f176ce",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether every shape Wilf equivalence follows from the increasing and decreasing pattern equivalences, the second basic pair of length three, and common right direct sum. A counterexample would give a pair in different generated classes whose avoidance counts agree on each Ferrers board.",
+      "credit": "Vincent Vatter asks the completeness question and reports the computation through pattern length six. Backelin, West, and Xin proved the monotone equivalences and stated explicitly the right direct sum rule used earlier by Babson and West. Stankova and West proved the other basic equivalence, and Bloom and Saracino later gave a bijective proof.",
+      "motivation": "Counts of full rook placements on Ferrers boards distinguish patterns more finely than ordinary Wilf equivalence. Complete generating rules would characterize equality of these counts by finite sequences of replacements.",
+      "statement": "Let $\\equiv_{\\mathrm{sh}}$ denote shape-Wilf equivalence of finite permutations. Let $\\equiv_{\\mathrm{gen}}$ be the smallest equivalence relation containing\n$$k(k-1)\\cdots 1\\equiv_{\\mathrm{gen}}12\\cdots k\\quad(k\\ge 1),\\qquad 231\\equiv_{\\mathrm{gen}}312$$\nand closed under taking the direct sum with the same permutation on the right:\n$$\\alpha\\equiv_{\\mathrm{gen}}\\beta\\ \\Longrightarrow\\ \\alpha\\oplus\\gamma\\equiv_{\\mathrm{gen}}\\beta\\oplus\\gamma.$$\nDoes $\\alpha\\equiv_{\\mathrm{sh}}\\beta$ imply $\\alpha\\equiv_{\\mathrm{gen}}\\beta$ for every pair of finite permutations $\\alpha,\\beta$? Equivalently, can every shape-Wilf-equivalent pair be connected by a finite chain of the displayed replacements in either direction, with an arbitrary common right summand on each step? A negative answer requires a shape-Wilf-equivalent pair that lies in different classes of the generated relation.",
+      "title": "Do the known generators give every shape-Wilf equivalence?"
+    },
+    "zh": {
+      "contribution": "目标询问任意一对形状 Wilf 等价的置换，是否都能由递增与递减置换的等价、另一对长度为三的基本等价，以及共同右直和规则相连。反例须给出一对在每个 Ferrers 棋盘上避免数相同且属于不同生成等价类的置换。",
+      "credit": "Vincent Vatter 提出完备性问题，并报告置换模式长度至多六的计算。Backelin、West 和 Xin 证明单调置换的等价，并明确陈述了 Babson 和 West 早先使用的右直和规则。Stankova 和 West 证明另一基本等价，Bloom 和 Saracino 后来给出双射证明。",
+      "motivation": "Ferrers 棋盘上的满车放置避免数能比普通 Wilf 等价更细致地区分置换模式。若已知生成规则完备，就能用有限次替换刻画这些避免数的相等关系。",
+      "statement": "记有限置换的形状 Wilf 等价为 $\\equiv_{\\mathrm{sh}}$。设 $\\equiv_{\\mathrm{gen}}$ 为包含下列等价对、且在右侧与同一置换取直和下封闭的最小等价关系。\n$$k(k-1)\\cdots 1\\equiv_{\\mathrm{gen}}12\\cdots k\\quad(k\\ge 1),\\qquad 231\\equiv_{\\mathrm{gen}}312$$\n直和封闭规则为\n$$\\alpha\\equiv_{\\mathrm{gen}}\\beta\\ \\Longrightarrow\\ \\alpha\\oplus\\gamma\\equiv_{\\mathrm{gen}}\\beta\\oplus\\gamma.$$\n对任意有限置换 $\\alpha,\\beta$，是否都有 $\\alpha\\equiv_{\\mathrm{sh}}\\beta$ 蕴含 $\\alpha\\equiv_{\\mathrm{gen}}\\beta$？也就是说，任意形状 Wilf 等价的一对置换，能否通过有限次上述替换互相得到？每次替换可沿任一方向，并可在两侧置换的右边直和同一个任意置换。若答案为否，须给出一对形状 Wilf 等价但属于不同生成等价类的置换。",
+      "title": "已知生成规则能否推出所有形状 Wilf 等价？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034213-E4D9-ShapeWilfEquivalenceFromKnownGenerators",
+  "review_scope": {
+    "boundary_cases": "Unbalanced boards have no full placements. The empty pattern and empty suffix are represented by empty lists. The empty board separates the empty pattern from each nonempty pattern.",
+    "correspondence": {
+      "conclusion": "Every pair satisfying the premise belongs to the equivalence generated by the monotone family and the other basic pair under common right direct sum.",
+      "correspondence": "Associativity transports each step and each finite chain under a common right direct sum. Conversely, every equivalence relation containing the seeds and closed under that rule contains each chain.",
+      "definitions": "Finite permutations are lists of ranks, full rook placements are bijections of finite indices, and pattern containment selects columns whose entire square lies on the Ferrers board.",
+      "hypotheses": "Both lists represent permutations and their full rook placement avoidance counts agree on each Ferrers board.",
+      "reviewer": "site-review-VkTOEN2dToHzYWOvBnOUySIItCtYwWQgNhXbQhkKj50",
+      "scope": "The target covers arbitrary finite pattern lengths. The computation through length six and the neighboring question of Burstein have their own scopes.",
+      "source_statement": "Vatter’s Question Three dot Five asks whether Proposition Three dot Two and Theorems Three dot Three and Three dot Four generate every shape Wilf equivalence."
+    },
+    "dependencies": "Mathlib supplies the finite orders and lists, finite cardinalities, and equivalence closure. Vatter’s text identifies the three known results giving the sufficient direction.",
+    "domains": "The patterns are finite rank permutations and the boards finite Ferrers shapes. The counted objects on each board are full rook placements.",
+    "nonvacuity": "Every full square admits full placements, and the known seed equivalences give distinct inputs to the implication.",
+    "preparer": "site-publication-b2d9c25e6b9ae45452c81bcc74cb4f3989f176ce",
+    "reviewer": "site-review-VkTOEN2dToHzYWOvBnOUySIItCtYwWQgNhXbQhkKj50",
+    "source_sha256": "5bbed15f2a92cb6b13df1b176cc51fb8a38f4f777f82a8cb9cd8d3cd6692e80d",
+    "target_digest": "79ed76e3bf937250c2b0e62946c91ac163baf2e3fd7200c5dd02dfa777ebceab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincent Vatter"
+    ],
+    "locator": "Question Three dot Five, page twelve, in the section on equivalence, in the second arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Vatter states the completeness question and reports the computation through pattern length six. Backelin, West, and Xin proved the monotone equivalences and stated the right direct-sum rule explicitly, following its use by Babson and West. Stankova and West proved the other seed equivalence. These results establish that every generated pair is shape-Wilf-equivalent.",
+    "revision": "b2d9c25e6b9ae45452c81bcc74cb4f3989f176ce",
+    "sha256": "5bbed15f2a92cb6b13df1b176cc51fb8a38f4f777f82a8cb9cd8d3cd6692e80d"
+  },
+  "source_digest": "5bbed15f2a92cb6b13df1b176cc51fb8a38f4f777f82a8cb9cd8d3cd6692e80d",
+  "sources": {
+    "README.md": {
+      "sha256": "5bbed15f2a92cb6b13df1b176cc51fb8a38f4f777f82a8cb9cd8d3cd6692e80d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let IsPermutation (p : List ℕ) : Prop :=\n    p.Nodup ∧ ∀ value ∈ p, 1 ≤ value ∧ value ≤ p.length\n  let IsFerrers (n : ℕ) (board : Fin n → Fin n → Prop) : Prop :=\n    ∀ x y x' y' : Fin n, x' ≤ x → y' ≤ y → board x y → board x' y'\n  let Contains (n : ℕ) (board : Fin n → Fin n → Prop)\n      (placement : Equiv.Perm (Fin n)) (p : List ℕ) : Prop :=\n    ∃ columns : Fin p.length ↪o Fin n,\n      (∀ i j : Fin p.length,\n        p.get i < p.get j ↔ placement (columns i) < placement (columns j)) ∧\n      (∀ i j : Fin p.length, board (columns i) (placement (columns j)))\n  let AvoidanceCount (n : ℕ) (board : Fin n → Fin n → Prop) (p : List ℕ) : ℕ :=\n    Nat.card {placement : Equiv.Perm (Fin n) //\n      (∀ x : Fin n, board x (placement x)) ∧ ¬ Contains n board placement p}\n  let ShapeWilfEquivalent (p q : List ℕ) : Prop :=\n    ∀ (n : ℕ) (board : Fin n → Fin n → Prop),\n      IsFerrers n board → AvoidanceCount n board p = AvoidanceCount n board q\n  let DirectSum (p suffix : List ℕ) : List ℕ :=\n    p ++ suffix.map (fun value => p.length + value)\n  let Increasing (k : ℕ) : List ℕ :=\n    (List.range k).map Nat.succ\n  let GeneratingStep (p q : List ℕ) : Prop :=\n    ∃ suffix : List ℕ, IsPermutation suffix ∧\n      ((∃ k : ℕ, 1 ≤ k ∧\n        p = DirectSum (Increasing k).reverse suffix ∧\n        q = DirectSum (Increasing k) suffix) ∨\n        (p = DirectSum [2, 3, 1] suffix ∧ q = DirectSum [3, 1, 2] suffix))\n  ∀ p q : List ℕ, IsPermutation p → IsPermutation q →\n    ShapeWilfEquivalent p q → Relation.EqvGen GeneratingStep p q\n",
+    "state": "preparing",
+    "target_digest": "79ed76e3bf937250c2b0e62946c91ac163baf2e3fd7200c5dd02dfa777ebceab"
+  },
+  "target_id": "proposition"
+}
