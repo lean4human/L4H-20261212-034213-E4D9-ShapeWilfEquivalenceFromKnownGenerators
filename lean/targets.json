@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034213-E4D9-ShapeWilfEquivalenceFromKnownGenerators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\equiv_{\\mathrm{sh}}$ denote shape-Wilf equivalence of finite permutations. Let $\\equiv_{\\mathrm{gen}}$ be the smallest equivalence relation containing\n$$k(k-1)\\cdots 1\\equiv_{\\mathrm{gen}}12\\cdots k\\quad(k\\ge 1),\\qquad 231\\equiv_{\\mathrm{gen}}312$$\nand closed under taking the direct sum with the same permutation on the right:\n$$\\alpha\\equiv_{\\mathrm{gen}}\\beta\\ \\Longrightarrow\\ \\alpha\\oplus\\gamma\\equiv_{\\mathrm{gen}}\\beta\\oplus\\gamma.$$\nDoes $\\alpha\\equiv_{\\mathrm{sh}}\\beta$ imply $\\alpha\\equiv_{\\mathrm{gen}}\\beta$ for every pair of finite permutations $\\alpha,\\beta$? Equivalently, can every shape-Wilf-equivalent pair be connected by a finite chain of the displayed replacements in either direction, with an arbitrary common right summand on each step? A negative answer requires a shape-Wilf-equivalent pair that lies in different classes of the generated relation.",
+          "title": "Do the known generators give every shape-Wilf equivalence?",
+          "value": "A positive answer would classify shape-Wilf equivalence by finite chains of explicit pattern replacements. A counterexample would exhibit an equivalence requiring an additional rule."
+        },
+        "zh": {
+          "statement": "记有限置换的形状 Wilf 等价为 $\\equiv_{\\mathrm{sh}}$。设 $\\equiv_{\\mathrm{gen}}$ 为包含下列等价对、且在右侧与同一置换取直和下封闭的最小等价关系。\n$$k(k-1)\\cdots 1\\equiv_{\\mathrm{gen}}12\\cdots k\\quad(k\\ge 1),\\qquad 231\\equiv_{\\mathrm{gen}}312$$\n直和封闭规则为\n$$\\alpha\\equiv_{\\mathrm{gen}}\\beta\\ \\Longrightarrow\\ \\alpha\\oplus\\gamma\\equiv_{\\mathrm{gen}}\\beta\\oplus\\gamma.$$\n对任意有限置换 $\\alpha,\\beta$，是否都有 $\\alpha\\equiv_{\\mathrm{sh}}\\beta$ 蕴含 $\\alpha\\equiv_{\\mathrm{gen}}\\beta$？也就是说，任意形状 Wilf 等价的一对置换，能否通过有限次上述替换互相得到？每次替换可沿任一方向，并可在两侧置换的右边直和同一个任意置换。若答案为否，须给出一对形状 Wilf 等价但属于不同生成等价类的置换。",
+          "title": "已知生成规则能否推出所有形状 Wilf 等价？",
+          "value": "若答案为是，就能用有限次显式置换替换刻画形状 Wilf 等价。一个反例则会给出需要额外规则才能推出的等价。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vincent Vatter"
+        ],
+        "locator": "Question Three dot Five, page twelve, in the section on equivalence, in the second arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Vatter states the completeness question and reports the computation through pattern length six. Backelin, West, and Xin proved the monotone equivalences and stated the right direct-sum rule explicitly, following its use by Babson and West. Stankova and West proved the other seed equivalence. These results establish that every generated pair is shape-Wilf-equivalent.",
+        "revision": "b2d9c25e6b9ae45452c81bcc74cb4f3989f176ce",
+        "sha256": "5bbed15f2a92cb6b13df1b176cc51fb8a38f4f777f82a8cb9cd8d3cd6692e80d"
+      },
+      "state": "preparing",
+      "target_digest": "79ed76e3bf937250c2b0e62946c91ac163baf2e3fd7200c5dd02dfa777ebceab"
+    }
+  }
 }
